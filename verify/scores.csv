@@ -1,0 +1,4 @@
+valid_utc,init_utc,lead_h,region,z500_rmse_dam,t850_rmse_c,mslp_rmse_hpa
+20261206_12z,20261205_12z,24,global,2.330,1.692,2.888
+20261206_12z,20261205_12z,24,europe,1.772,1.670,2.148
+20261206_12z,20261205_12z,24,turkey,1.102,1.416,2.329
