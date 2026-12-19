@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SFS-STRAT — Stratosfer &amp; SSW Tahmini</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background:#0b1120; color:#e2e8f0; }
+    .nav { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; padding:12px 20px; background:#0f172a; border-bottom:1px solid #1e293b; }
+    .brand { font-weight:800; font-size:1.05rem; color:#f8fafc; letter-spacing:.4px; }
+    .brand span { color:#38bdf8; }
+    .links { display:flex; gap:8px; flex-wrap:wrap; }
+    .links a { color:#cbd5e1; text-decoration:none; padding:6px 12px; border-radius:8px; font-size:.88rem; font-weight:600; background:#1e293b; transition:.15s; }
+    .links a:hover { background:#334155; color:#fff; }
+    .links a.active { background:#0284c7; color:#fff; }
+    .wrap { max-width:1280px; margin:0 auto; padding:18px 16px 36px; }
+    .sub { color:#94a3b8; font-size:.88rem; margin:4px 0 16px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; margin-bottom:18px; }
+    .card { background:#0f172a; border:1px solid #1e293b; border-radius:12px; padding:14px 16px; }
+    .k-lbl { font-size:.78rem; color:#94a3b8; text-transform:uppercase; letter-spacing:.5px; font-weight:700; }
+    .k-val { font-size:1.95rem; font-weight:800; margin:6px 0 4px; }
+    .k-sub { font-size:.82rem; color:#cbd5e1; line-height:1.4; }
+    .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:.72rem; font-weight:800; margin-left:6px; vertical-align:middle; }
+    .panel { background:#0f172a; border:1px solid #1e293b; border-radius:12px; padding:10px; margin-bottom:16px; }
+    .panel img { width:100%; height:auto; display:block; border-radius:8px; }
+    .foot { background:#0f172a; border:1px solid #1e293b; border-radius:12px; padding:14px 16px; font-size:.82rem; color:#94a3b8; line-height:1.6; }
+    .foot b { color:#e2e8f0; }
+  </style>
+</head>
+<body>
+  <div class="nav">
+    <div class="brand">SFS<span>-STRAT</span> • Stratosfer &amp; Kutup Girdabı AI</div>
+    <div class="links">
+      <a href="../">Ana Tahmin (+264s)</a>
+      <a href="../seasonal/">Mevsimsel (SFS-S)</a>
+      <a href="./" class="active">Stratosfer (SSW)</a>
+    </div>
+  </div>
+  <div class="wrap">
+    <h1 style="margin:0;font-size:1.4rem;color:#f8fafc;">Ani Stratosferik Isınma (SSW) &amp; Zonal Rüzgar Tahmini</h1>
+    <div class="sub">
+      Son Çalışma: <b>2026-12-19 06Z</b> • 30-Üyeli Bias-Kalibreli Ensemble • Günde 1× Otomatik Güncelleme (08:15 TSİ) • %100 Bağımsız (yalnızca GFS f000 analizi)
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="k-lbl">Anlık 10 hPa 60°N Rüzgar</div>
+        <div class="k-val" style="color:#38bdf8;">50.0 <span style="font-size:1rem;font-weight:600;">m/s</span></div>
+        <div class="k-sub">Normali: <b>34.4 m/s</b> (+15.6 m/s)<br>10g değişim: <b style="color:#4ade80;">+14.1 m/s</b></div>
+      </div>
+
+      <div class="card">
+        <div class="k-lbl">Major SSW İhtimali (&lt;0 m/s)</div>
+        <div class="k-val" style="color:#22c55e;">%0<span class="badge" style="background:#22c55e22;color:#22c55e;border:1px solid #22c55e66;">DÜŞÜK RİSK</span></div>
+        <div class="k-sub">10g: <b>%0</b> • 15g: <b>%0</b> • <b>21g: %0</b><br><span style="color:#94a3b8;">30g (düşük güven): %0</span></div>
+      </div>
+
+      <div class="card">
+        <div class="k-lbl">Split vs. Yer Değiştirme (21g)</div>
+        <div class="k-val" style="font-size:1.55rem;color:#fb923c;">YER DEĞİŞTİRME</div>
+        <div class="k-sub">
+          SSW içi Split: <b>%7</b> | Yer Değ.: <b>%93</b><br>
+          Genel eğilim (tüm üyeler): Split <b>%7</b> / YD <b>%93</b>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="k-lbl">Girdap Zayıflaması (&lt;15 m/s)</div>
+        <div class="k-val" style="color:#eab308;">%0</div>
+        <div class="k-sub">Min. ort. rüzgar (21g): <b>41.9 m/s</b><br>Tarih: <b>26 Ara</b></div>
+      </div>
+    </div>
+
+    <div class="panel"><img src="maps/u10_spaghetti.png" alt="10 hPa 60N Zonal Rüzgar Spaghetti" /></div>
+    <div class="panel"><img src="maps/ssw_probs.png" alt="Günlük SSW Olasılığı" /></div>
+    <div class="panel"><img src="maps/vortex_10hpa_panels.png" alt="10 hPa Kutup Girdabı" /></div>
+    <div class="panel"><img src="maps/epflux_waves.png" alt="100 hPa EP-Flux ve Dalga-1/Dalga-2" /></div>
+
+    <div class="foot">
+      <b>Model &amp; Doğruluk (Şeffaflık):</b> <b>SFS-STRAT v1.0</b> (8.65M parametre, Fourier-Spectral + Dairesel Konvolüsyon), 1979–2016 NOAA/NCEP günlük verileriyle (10–500 hPa, 8 seviye + ekvatoral QBO + 100 hPa v'T' EP-flux + Dalga-1/2) eğitilmiş ve <b>hiç görmediği 9 kışta (2017–2025)</b> doğrulanmıştır.<br>
+      <b>Hiç görmediği 2017–2025 U10@60°N ACC (Korelasyon):</b> +3g: <b>0.979</b> (2.94 m/s) • +5g: <b>0.953</b> (4.39 m/s) • +7g: <b>0.910</b> (6.11 m/s) • +10g: <b>0.846</b> (7.87 m/s) • +14g: <b>0.709</b> (10.65 m/s) • +20g: <b>0.539</b> (13.11 m/s) • +30g: <b>0.248</b> (düşük güven).<br>
+      <b>Tanımlar:</b> Major SSW = 10 hPa 60°N zonal-ortalama rüzgarın <b>0 m/s altına</b> (doğuluya) düşmesi. Split (bölünme) = 10 hPa Dalga-2 baskınlığı (W2 &gt; 0.72·W1); Yer Değiştirme (displacement) = Dalga-1 baskınlığı.
+    </div>
+  </div>
+</body>
+</html>

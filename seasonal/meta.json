@@ -1,0 +1,97 @@
+{
+  "updated_utc": "2026-12-18 00Z",
+  "monthly": [
+    {
+      "key": "m_2027_01",
+      "label": "Oca 2027"
+    },
+    {
+      "key": "m_2027_02",
+      "label": "Şub 2027"
+    },
+    {
+      "key": "m_2027_03",
+      "label": "Mar 2027"
+    },
+    {
+      "key": "m_2027_04",
+      "label": "Nis 2027"
+    },
+    {
+      "key": "m_2027_05",
+      "label": "May 2027"
+    },
+    {
+      "key": "m_2027_06",
+      "label": "Haz 2027"
+    },
+    {
+      "key": "m_2027_07",
+      "label": "Tem 2027"
+    },
+    {
+      "key": "m_2027_08",
+      "label": "Ağu 2027"
+    },
+    {
+      "key": "m_2027_09",
+      "label": "Eyl 2027"
+    },
+    {
+      "key": "m_2027_10",
+      "label": "Eki 2027"
+    },
+    {
+      "key": "m_2027_11",
+      "label": "Kas 2027"
+    },
+    {
+      "key": "m_2027_12",
+      "label": "Ara 2027"
+    }
+  ],
+  "seasonal": [
+    {
+      "key": "s_1",
+      "label": "Oca–Mar 2027"
+    },
+    {
+      "key": "s_2",
+      "label": "Nis–Haz 2027"
+    },
+    {
+      "key": "s_3",
+      "label": "Tem–Eyl 2027"
+    },
+    {
+      "key": "s_4",
+      "label": "Eki–Ara 2027"
+    }
+  ],
+  "weekly": [
+    {
+      "key": "w_1",
+      "label": "1. Hafta (19–25 Ara)"
+    },
+    {
+      "key": "w_2",
+      "label": "2. Hafta (26–01 Oca)"
+    },
+    {
+      "key": "w_3",
+      "label": "3. Hafta (02–08 Oca)"
+    },
+    {
+      "key": "w_4",
+      "label": "4. Hafta (09–15 Oca)"
+    },
+    {
+      "key": "w_5",
+      "label": "5. Hafta (16–22 Oca)"
+    },
+    {
+      "key": "w_6",
+      "label": "6. Hafta (23–29 Oca)"
+    }
+  ]
+}
