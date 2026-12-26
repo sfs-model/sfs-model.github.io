@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SFS-S | Mevsimsel & Haftalık Anomali Tahmini</title>
+<style>
+  :root { --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#e6edf3; --muted:#8b949e; --accent:#2f81f7; --green:#3fb950; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; padding:14px; }
+  .wrap { max-width:1180px; margin:0 auto; }
+  .top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px; padding:12px 16px; background:var(--card); border:1px solid var(--border); border-radius:10px; }
+  .brand h1 { font-size:1.25rem; } .brand p { font-size:0.82rem; color:var(--muted); margin-top:2px; }
+  .back { color:#fff; background:#21262d; border:1px solid var(--border); text-decoration:none; padding:7px 12px; border-radius:6px; font-size:0.85rem; }
+  .back:hover { border-color:var(--accent); }
+  .bar { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+  .btn { background:#21262d; color:var(--text); border:1px solid var(--border); padding:8px 14px; border-radius:6px; cursor:pointer; font-size:0.86rem; font-weight:600; }
+  .btn.active { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .btn.sub.active { background:var(--green); border-color:var(--green); color:#0d1117; }
+  .steps { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
+  .step { background:#161b22; color:var(--text); border:1px solid var(--border); padding:6px 11px; border-radius:5px; cursor:pointer; font-size:0.82rem; }
+  .step.active { background:#f0883e; border-color:#f0883e; color:#0d1117; font-weight:700; }
+  .viewer { background:#fff; border-radius:10px; overflow:hidden; border:1px solid var(--border); text-align:center; }
+  .viewer img { width:100%; height:auto; display:block; }
+  .note { margin-top:10px; font-size:0.8rem; color:var(--muted); text-align:center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">
+      <h1>SFS-S | Haftalık, Aylık & Mevsimsel Anomali</h1>
+      <p>Son güncelleme: 2026-12-24 06Z UTC &bull; %100 Bağımsız AI (SFS v6.0 S2S + SFS-CLIM 47-Yıl NOAA/ERSSTv5/CMAP)</p>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="back" href="../">&larr; Ana Model (+264h)</a>
+      <a class="back" href="../strat/" style="border-color:#0284c7;color:#38bdf8;">Stratosfer (SSW) &rarr;</a>
+    </div>
+  </div>
+  <div class="bar" id="modeBar">
+    <button class="btn active" onclick="setMode('monthly', this)">Aylık (1–12 Ay)</button>
+    <button class="btn" onclick="setMode('seasonal', this)">Mevsimsel (3 Aylık)</button>
+    <button class="btn" onclick="setMode('weekly', this)">Haftalık (1–4. Hafta)</button>
+  </div>
+  <div class="bar" id="layerBar">
+    <button class="btn sub active" onclick="setLayer('z500', this)">Z500 Yükseklik &amp; Anomali (dam)</button>
+    <button class="btn sub" onclick="setLayer('t2m', this)">2m Sıcaklık Anomalisi (°C)</button>
+    <button class="btn sub" onclick="setLayer('precip', this)">Yağış Anomalisi (mm)</button>
+  </div>
+  <div class="steps" id="stepBar"></div>
+  <div class="viewer"><img id="mapImg" src="" alt="SFS-S Anomali Haritası"></div>
+  <p class="note">Anomaliler 1991–2020 (30 yıllık) WMO iklim ortalamasına göre hesaplanmıştır. Hiçbir GFS/ECMWF/CFS tahmin verisi kullanılmaz.</p>
+</div>
+<script>
+const META = {"updated_utc": "2026-12-24 06Z", "monthly": [{"key": "m_2027_01", "label": "Oca 2027"}, {"key": "m_2027_02", "label": "Şub 2027"}, {"key": "m_2027_03", "label": "Mar 2027"}, {"key": "m_2027_04", "label": "Nis 2027"}, {"key": "m_2027_05", "label": "May 2027"}, {"key": "m_2027_06", "label": "Haz 2027"}, {"key": "m_2027_07", "label": "Tem 2027"}, {"key": "m_2027_08", "label": "Ağu 2027"}, {"key": "m_2027_09", "label": "Eyl 2027"}, {"key": "m_2027_10", "label": "Eki 2027"}, {"key": "m_2027_11", "label": "Kas 2027"}, {"key": "m_2027_12", "label": "Ara 2027"}], "seasonal": [{"key": "s_1", "label": "Oca–Mar 2027"}, {"key": "s_2", "label": "Nis–Haz 2027"}, {"key": "s_3", "label": "Tem–Eyl 2027"}, {"key": "s_4", "label": "Eki–Ara 2027"}], "weekly": [{"key": "w_1", "label": "1. Hafta (25–31 Ara)"}, {"key": "w_2", "label": "2. Hafta (01–07 Oca)"}, {"key": "w_3", "label": "3. Hafta (08–14 Oca)"}, {"key": "w_4", "label": "4. Hafta (15–21 Oca)"}]};
+let mode = 'monthly', layer = 'z500', idx = 0;
+function renderSteps() {
+  const list = META[mode] || [];
+  if (idx >= list.length) idx = 0;
+  const sb = document.getElementById('stepBar');
+  sb.innerHTML = '';
+  list.forEach((item, i) => {
+    const b = document.createElement('button');
+    b.className = 'step' + (i === idx ? ' active' : '');
+    b.textContent = item.label;
+    b.onclick = () => { idx = i; renderSteps(); };
+    sb.appendChild(b);
+  });
+  if (list.length) {
+    document.getElementById('mapImg').src = 'maps/' + list[idx].key + '_' + layer + '.png?v=' + encodeURIComponent(META.updated_utc);
+  }
+}
+function setMode(m, el) {
+  mode = m; idx = 0;
+  document.querySelectorAll('#modeBar .btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  renderSteps();
+}
+function setLayer(l, el) {
+  layer = l;
+  document.querySelectorAll('#layerBar .btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  renderSteps();
+}
+renderSteps();
+</script>
+</body>
+</html>
