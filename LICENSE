@@ -1,0 +1,18 @@
+Copyright (c) 2026 SFS Model (SFS Global AI Weather Model)
+All Rights Reserved.
+
+PROPRIETARY LICENSE
+
+All source code, neural network architectures, trained model weights,
+super-resolution pipelines, visualization templates, and generated forecast
+outputs of SFS (SFS Global AI Weather Model) are proprietary and confidential.
+
+No part of this software, its model weights, or its automated forecast products
+may be copied, reproduced, redistributed, reverse-engineered, or used for
+commercial purposes without prior written permission from the copyright holder.
+
+DATA ATTRIBUTION
+- Historical training data: Contains modified Copernicus Climate Change Service
+  (ERA5) information. Neither the European Commission nor ECMWF is responsible
+  for any use that may be made of the Copernicus information or data it contains.
+- Live 0h initial conditions: Public domain NOAA/NCEP GFS 0h analysis fields.
